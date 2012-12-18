@@ -2,7 +2,11 @@ A simple script to update router route configuration.
 
     #!/bin/sh
 
-    ./generate.sh 20-route --vpn=us --profile=custom \
+    ./generate.sh 20-route \
+      --net=cn,0.0.0.0/0 \
+      --vpn=us \
+      --nodefault=1 \
+      --profile=custom \
       --groupgw=1 \
       --header="#!/bin/sh
     echo \`date\` \$6-online >> /tmp/ppplog
@@ -20,5 +24,5 @@ A simple script to update router route configuration.
       --vpngw=\$5
 
     chmod +x 20-route
-    scp 20-routes root@192.168.1.1:/etc/ppp/ip-up.d/
+    scp 20-route root@192.168.1.1:/etc/ppp/ip-up.d/
     rm -f 20-route
