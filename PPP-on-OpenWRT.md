@@ -5,7 +5,7 @@
     ./generate.sh 20-route \
       --net=cn,hk,kr,0.0.0.0/0 \
       --vpn=us \
-      --nodefault=1 \
+      --nodefaultgw=1 \
       --profile=custom \
       --groupgw=1 \
       --header="#!/bin/sh
